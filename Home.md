@@ -1,13 +1,35 @@
-Gloc is a fork of the NonLinLoc project by A. Lomax
-adapted for the location of earthquakes in the Czech Republic.
+GLoc is an adaptation of NonLinLoc, a well-known set of programs
+for localizing earthquakes in 3D structures.
+You can find everything about this original program
+on the [A. Lomax website](http://alomax.free.fr/nlloc).
 
 Here on the wiki pages are notes on the practical use of the program
 in a specific installation.
 
+---
 
-## Instalace
 
-Spustitelné programy NLL jsou nainstalovány v adresáři `/opt/ipe/share/gloc/bin`
+<div style="border: solid; font-size: 20px; padding: 3em; margin: 4em auto; position: relative">
+Stručně:
+<p>
+Okopírujte si připravené příklady do své složky. <br>
+Běžte do podadresáře tutor1 nebo tutor2 <br>
+a spusťte skript ./run_valtice.sh.
+</p>
+<p>
+Uvidíte co se stane.
+</p>
+</div>
+
+Podrobněji:
+
+
+
+
+## Instalace programů a modelu
+
+Spustitelné programy NLL jsou již nainstalovány v adresáři
+`/opt/ipe/share/gloc/bin`
 
 Výpis adresáře
 ```bash
@@ -148,7 +170,342 @@ hlavně ve složce `loc\` a obrázky ve složce `gmt\`.
 Příklady se snaží ukázat typický běh programů NLL v nejjednodušším nastavení.
 Ověříme si tak účinek programu v převážně defaultním nastavení.
 
-### Lokace ve vlastním 1D modelu 
+Spouštět připravené příklady zkoušejte vždy jen na kopii ve svém domovském
+adresáři, nepoužívejte složku na `\public\` přímo k běhu programů. 
 
-### Lokace v předem připraveném 3D modelu
+Příklady byly připraveny a jsou funkční jen v tomto specifickém prostředí:
+1. Operační systém Linux
+2. Domovský adresář uživatelského účtu
+3. Nainsalované GMT verze 5
+4. Spustitelné programy gloc (upravený NonLinLoc) jsou dostupné
+   ve sdílené složce `/opt/ipe/share/gloc/bin`
+5. Příklad `tutor2` předpokládá, že soubory modelu jsou předpřipravené
+   ve sdílené složce `/data/models/NLL`
+
+Spuštění připravených příkladů je prosté, stačí udělat čtyři kroky:
+
+### První krok -- Instalace tutoriálu
+Celý tutoriál okopírujeme do vhodné složky svého domovského adresáře.
+Můžeme zvolit ze dvou možností jak získat soubory tutoriálu:
+1. Stažením z webu.   
+   Ve vhodném pracovním adresáři zadáme příkaz
+   ```bash
+   git clone https://github.com/zacherle/gloc.wiki.git
+   ```   
+   stáhneme celé tyto wiki stránky včetně souborů připravených příkladů.
+   Vytvoří se podadresář `gloc.wiki\`
+2. Překopírováním ze sdílené složky.   
+   Ve vhodném pracovním adresíři zadáme příkaz
+   ```bash
+   cp -r /public/SEMENARE_UFZ/gloc.wiki .
+   ```
+### Druhý krok -- Výběr příkladu
+Přejdeme do podadresáře
+```bash
+   cd gloc.wiki/tutor1
+```
+nebo 
+```bash
+   cd gloc.wiki/tutor1
+```
+A prohlédneme si obsah složky před výpočtem. 
+Obsahuje jen čtyři malé textové soubory:
+```bash
+run_valtice.sh              dávkový soubor
+valtice.nll                 parametrický soubor
+obs/valtice20161009.obs     nasazení seismických fází ve formátu NLL
+geog/border_YX_km.txt       státní hranice
+```
+
+### Třetí krok -- Spuštění dávkového souboru
+Skript spustíme z toho adresáře, ve kterém se nachází.
+```bash
+   ./run_valtice.sh
+```
+Skript poběží asi dvě až čtyři minuty.
+
+### Čtvrtý krok -- Prohlédneme si, co jsme spáchali
+Ve podaresářích složky `tutor1\` vznikne 68 nových souborů o velikosti asi 130 MB,
+ve složce `tutor2\` méně.
+Výsledky najdeme v podadresáři `loc\`, v souboru `valtice.20161009.000827.grid1.loc.hyp`.
+Obrázky najdeme v podadresáři `gmt\` ve formátu PostScript.
+
+
+## tutor1 -- Lokace ve vlastním 1D modelu 
+
+Příklad ukazuje celý postup zpracování od vytvoření vlastního rychlostního modelu, přes
+výpočet polí časů šíření seismických vln po lokaci ohniska a zobrazení výsledků.
+Rychlostní model má stejné parametry jako model edu_grad.mod používaný s programem hypo3d.
+
+
+### Dávkový soubor
+
+První část skriptu `run_valtice.sh` připraví požadované prostředí pro výpočet.
+```bash
+#!/bin/bash
+
+test -f valtice.nll || { echo 'Run this script only from its directory.'; exit 1; }
+
+export PATH=/opt/ipe/share/gloc/bin:$PATH
+
+test -d gmt || mkdir gmt
+test -d loc || mkdir loc
+test -d model || mkdir model
+test -d 'time' || mkdir 'time'
+```
+---
+
+Druhá část skriptu `run_valtice.sh`
+- Vytvoří grid rychlostního modelu podle definice v parametrickém souboru.
+- Pro každou stanici uvedenou v parametrickém souboru spočítá pole časů šíření
+  seismických vln v celém objemu modelu.
+- Vyhledá lokaci ohniska.
+```bash
+Vel2Grid valtice.nll
+
+Grid2Time valtice.nll
+
+NLLoc valtice.nll
+```
+
+---
+
+Třetí část skriptu `run_valtice.sh` vykreslí ohniskovou oblast v řezech
+půdorysu, nárysu a bokorysu a to ve třech různých stylech obrázků.
+```bash
+Grid2GMT valtice.nll loc/valtice.20161009.000827.grid1.loc gmt/ L E111
+Grid2GMT valtice.nll loc/valtice.20161009.000827.grid1.loc gmt/ L S
+Grid2GMT valtice.nll loc/valtice.20161009.000827.grid1.loc gmt/ L G
+```
+|Parametr |                                                    |
+|:-------:|:-------------------------------------------------  |
+| valtice.nll| parametrický soubor                             |
+| loc/valtice.20161009.000827.grid1.loc| vstupní soubor obsahující výsledky lokace |
+| gmt/    | podadresář pro výstup obrázků                      |
+| L       | kreslí řezy ohniskovou oblastí                     |
+| E111    | nakreslí chybový elipsoid                          |
+| S       | hustota pravděpodobnosti znázorněná hustotou bodů  |
+| G       | hustota pravděpodobnosti znázorněná barevnou škálou|
+
+
+### Parametrický soubor
+
+První sekce nastavuje globální parametry.   
+Parametr `TRANS NONE` znamená, že zadávané hodnoty souřadnic není třeba transformovat,
+jsou přímo v jednotkách [km] a kartézském souřadném systému.
+```
+CONTROL 1 54321
+TRANS NONE
+```
+
+---
+
+Sekce VG definuje rychlostní model.  
+Model odpovídá používanému 1D modelu edu_grad.mod pro prgram hypo3d.
+Model obsahuje vrstvu s gradientem rychlosti mezi hloubkami 0.028km
+až po MOHO v hloubce 35 km.
+Program Vel2Grid vytvoří podle zadaných parametrů izometrickou síť
+s pravidelně vzorkovanými hodnotami pomalosti násobenými krokem sítě,
+to je čas za který může seismická vlna projít buňkou gridu.
+Rychlostní model pro S vlny není nutné počítat, dále se uvažuje
+konstantní poměr rychlostí v_P/v_S=1.70.
+ 
+```
+VGOUT ./model/jvsvahCMedu
+VGTYPE P
+#VGTYPE S
+VGGRID 201 201 80 -650.25 -1230.25 -0.75 0.5 0.5 0.5 SLOW_LEN
+#LAYER depth VpTop VpGrad VsTop VsGrad rhoTop rhoGrad
+LAYER -0.750 5.400 0      3.1765 0        2.5 0
+LAYER -0.300 5.600 0      3.2941 0        2.5 0
+LAYER -0.100 5.700 0      3.3529 0        2.6 0
+LAYER  0.028 5.750 0.0354 3.3824 0.02082  2.6 0.01
+LAYER 35.000 8.000 0      4.7059 0        3.5 0
+```
+| parametr |                                         |
+|:-------- |-----------------------------------------|
+| VGOUT    | podadresář pro grid modelu a prefix názvu souboru |
+| VGTYPE   | typ seismických vln P nebo S            |
+| VGGRID   | rozměry, počátek, krok gridu<br> SLOW_LEN pomalost\*krok gridu |
+| LAYER    | definice modelu po vrstvách             |
+
+---
+
+Sekce GT zadává výpočet polí časů šíření seismických vln
+pro jednotlivé stanice.  
+Stanice se bere jako seismický zdroj.
+
+```
+GTFILES ./model/jvsvahCMedu ./time/jvsvahCMedu P
+#GTFILES ./model/jvsvahCMedu ./time/jvsvahCMedu S
+GTMODE GRID3D ANGLES_NO
+GTSRCE A001 XYZ -605.024 -1212.18 0.0 0.337
+GTSRCE KRUC XYZ -615.212 -1173.79 0.0 0.3413
+GTSRCE MYDU XYZ -646.765 -1163.58 0.0 0.503
+GTSRCE NADU XYZ -632.381 -1151.46 0.0 0.4
+GTSRCE RUDU XYZ -641.325 -1184.35 0.0 0.26
+GTSRCE SEDU XYZ -621.2   -1184.86 0.0 0.251
+GTSRCE VRAC XYZ -597.871 -1148.11 0.0 0.4703
+GTSRCE SUPC XYZ -555.026 -1142.6  0.0 0.274
+GT_PLFD  1.0e-3  0
+```
+| parametr | hodnota             |    popis                               |
+|:-------- |---------------------|----------------------------------------|
+| GTFILES  |                     | cesta ke souborům a prefix názvu       |
+|          | ./model/jvsvahCMedu | grid rychlostního modelu               | 
+|          | ./time/jvsvahCMedu  | gridy časových polí pro jednotlivé stanice |
+|          |  P                  | počítáme jen P vlny                     |
+| GTMODE   | GRID3D ANGLES_NO    | 3D síť, nepočítáme úhly paprsků         |
+| GTSRCE   |                     | souřadnice stanic                       |
+
+---
+
+Sekce LOC zadává parametry programu NLLoc pro lokaci ohniska
+```
+LOCFILES obs/valtice20161009.obs NLLOC_OBS ./time/jvsvahCMedu ./loc/valtice 0
+LOCGRID 100 100 39 -650.00 -1230.00 -0.50 1.0 1.0 1.0 MISFIT NO_SAVE
+LOCGRID 51 51 121 -1.0e30 -1.0e30 0.0 0.25 0.25 0.25 PROB_DENSITY SAVE
+LOCSEARCH GRID 5000
+LOCMETH EDT_OT_WT 999.0 4 -1 -1 1.70 6 -1.0 1
+LOCGAU 0.1 0.0
+LOCQUAL2ERR 0.1 0.5 1.0 2.0 99999.9
+```
+| parametr | hodnota             |    popis                               |
+|:-------- |---------------------|----------------------------------------|
+| LOCFILES |                     | vstupní data a výstupní soubory        |
+|          | obs/valtice20161009.obs | umístění pozorovaných dat          |
+|          | NLLOC_OBS           | soubor seismických fází ve formátu NLL |
+|          | ./time/jvsvahCMedu  | umístění souborů časových polí         |
+|          | ./loc/valtice       | výstup výsledků lokace                 |
+|          | 0                   | čísla "little endian"                  |
+| LOCGRID  |                     | definuje grid, ve ktrém se hledá lokace|
+|          |                     | rozměry, počátek a krok gridu          |
+|          | MISFIT              | výpočetně jednodušší účelová funkce -- RMS |
+|          | PROB_DENSITY        | jako účelová funkce se počítá PDF      |
+|          | NO_SAVE nebo SAVE   | na disk stačí ukládat až podrobné výsledky |
+| LOCSEARCH|                     | metoda hledání optima                  |
+|          | GRID                | prohledá se celá síť                   |
+|          | 5000                | počet bodů v "mraku" znázorňujícím PDF |
+| LOCMETH  |                     | metoda lokace                          |
+|          | EDT_OT_WT           | metoda výpočtu účelové funkce          |
+|          | 1.70                | poměr vP/vS                            |
+|          |                     |                                        |
+|          |                     |                                        |
+---
+
+Pátá sekce zadává kresbu státní hranice.
+```
+MAPLINE  GMT_YX_K ./geog/border_YX_km.txt  0.0 0.0 0.0  SOLID
+```
+Parametr GMT_YX_K v původním NLL není, jedná se o rozšíření a znamená,
+že souřadnice jsou zadány v souřadnicích Křovák, v jednotkách [km].
+
+### Výsledky tutor1
+
+
+
+
+## tutor2 -- Lokace v předem připraveném 3D modelu
+
+Příklad ukazuje lokaci zemetřesení v již předem připraveném 3D rychlostním modelu a
+předem spočítaných polích časů šíření seismických vln pro všechny použité seismické stanice.
+Rychlostní model je 3D model podle [Shippkus el al., 2018]. Model vnikl postupem popsaným
+na webové stránce [Rychlostní model JV svah ČM metodou tomografie povrchových vln]
+(https://zacherle.github.io/gloc/gloc/2020/04/28/jvsvahCMsch.html)
+
+
+### Dávkový soubor
+
+První část skriptu `run_valtice.sh` připraví požadované prostředí pro výpočet.
+```bash
+#!/bin/bash
+
+test -f valtice.nll || { echo 'Run this script only from its directory.'; exit 1; }
+
+export PATH=/opt/ipe/share/gloc/bin:$PATH
+
+test -d gmt || mkdir gmt
+test -d loc || mkdir loc
+#test -d model || mkdir model
+#test -d 'time' || mkdir 'time'
+
+PATH_MODEL=/data/models/NLL
+```
+---
+
+Druhá část skriptu `run_valtice.sh` nakreslí horizontální řez 3D modelem.
+```bash
+Grid2GMT valtice.nll $PATH_MODEL/jvsvahCMsch.P.mod gmt/ H G 22
+```
+|Parametr |                                                    |
+|:-------:|:-------------------------------------------------  |
+| valtice.nll| parametrický soubor                             |
+| $PATH_MODEL/jvsvahCMsch.P.mod| vstupní soubor s modelem      |
+| gmt/    | podadresář pro výstup obrázků                      |
+| H       | kreslí horizontální řez                            |
+| G       | hodnoty v barevné škále                            |
+| 22      | číslo vrstvy od povrchu, odpovídá hloubce 10 km    |
+
+Souřadnice stanic si program Grid2GMT načte ze souboru
+`PATH_MODEL/jvsvahCMsch.P.mod.stations`.
+
+---
+
+Třetí část skriptu `run_valtice.sh` spočívá ve volání lokačnho programu.
+Rychlostní model i pole časů šíření pro jednotlivé stanice se načítá ze
+sdílené složky `/data/models/NLL`.
+```bash
+NLLoc valtice.nll
+```
+---
+
+Čtvrtá část skriptu `run_valtice.sh vykreslí ohniskovou oblast v řezech
+půdorysu, nárysu a bokorysu a to ve třech různých stylech obrázků.
+```bash
+Grid2GMT valtice.nll loc/valtice.20161009.000827.grid1.loc gmt/ L E111
+Grid2GMT valtice.nll loc/valtice.20161009.000827.grid1.loc gmt/ L S
+Grid2GMT valtice.nll loc/valtice.20161009.000827.grid1.loc gmt/ L G
+```
+|Parametr |                                                    |
+|:-------:|:-------------------------------------------------  |
+| valtice.nll| parametrický soubor                             |
+| loc/valtice.20161009.000827.grid1.loc| vstupní soubor obsahující výsledky lokace |
+| gmt/    | podadresář pro výstup obrázků                      |
+| L       | kreslí řezy ohniskovou oblastí                     |
+| E111    | nakreslí chybový elipsoid                          |
+| S       | hustota pravděpodobnosti znázorněná hustotou bodů  |
+| G       | hustota pravděpodobnosti znázorněná barevnou škálou|
+
+### Parametrický soubor
+
+První sekce nastavuje globální parametry.
+```
+CONTROL 1 54321
+TRANS NONE
+```
+Viz příklad tutor1.
+---
+
+Sekce LOC zadává parametry programu NLLoc pro lokaci ohniska
+```
+LOCFILES obs/valtice20161009.obs NLLOC_OBS /data/models/NLL/jvsvahCMsch ./loc/valtice 0
+LOCGRID 100 100 39 -650.00 -1230.00 -0.50 1.0 1.0 1.0 MISFIT NO_SAVE
+LOCGRID 51 51 153 -1.0e30 -1.0e30 0.0 0.25 0.25 0.25 PROB_DENSITY SAVE
+LOCSEARCH GRID 5000
+LOCMETH EDT_OT_WT 999.0 4 -1 -1 1.70 6 -1.0 1
+LOCGAU 0.1 0.0
+LOCQUAL2ERR 0.1 0.5 1.0 2.0 99999.9
+```
+Až na umístění tabulek časů šíření ve sdílené složce `/data/models/NLL`
+jsou parametry shodné s příkladem tutor1.
+---
+
+Třetí sekce zadává kresbu státní hranice.
+```
+MAPLINE  GMT_YX_K ./geog/border_YX_km.txt  0.0 0.0 0.0  SOLID
+```
+Viz příklad tutor1.
+
+## Výsledky tutor2
+
 
