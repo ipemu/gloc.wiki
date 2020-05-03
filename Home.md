@@ -11,5 +11,5 @@ in a specific installation.
 The GLoc repository has its [github pages](https://zacherle.github.io/gloc),
 where you can find comments on working with NonLinLoc:
 
-* [Vše se točí kolem gridu](https://zacherle.github.io/gloc/gloc/2020/04/26/Grid.html)
-* [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/gloc/2020/04/28/jvsvahCMsch.html)
+* [Vše se točí kolem gridu](https://zacherle.github.io/gloc/2020/04/26/Grid.html)
+* [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)

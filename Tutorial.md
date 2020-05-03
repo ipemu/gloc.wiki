@@ -22,8 +22,8 @@ Další poznámky a komentáře lze najít na webových stránkách,
 které patří k tomuto repozitáři
 [https://zacherle.github.io/gloc](https://zacherle.github.io/gloc).
 Zde lze nalézt související přispěvky:
-* [Vše se točí kolem gridu](https://zacherle.github.io/gloc/gloc/2020/04/26/Grid.html)
-* [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/gloc/2020/04/28/jvsvahCMsch.html)
+* [Vše se točí kolem gridu](https://zacherle.github.io/gloc/2020/04/26/Grid.html)
+* [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
 
 Vlastnosti NLL vyzkoušíme na datech seismického jevu Valtice ze dne 2016-10-09.
 V [prvním příkladu](#ex1) vyzkoušíme lokaci v používaném 1D modelu edu_grad.mod, abychom mohli
@@ -173,11 +173,11 @@ Podadresáře naplníme vstupními daty:
 jev jeden soubor v příslušném seismickém formátu.
 - Rychlostní model se buďto během výpočtu vytvoří podle údajů v parametrickém souboru a nebo
 použijeme odkaz na předpřipravený model ve sdíleném adresáři souborového systému.
-Proto bude složka `model\` před výpočtem většinou prázdná.
-- Podklady pro mapovou kresbu umístíme do souboru `geog\`.
+Proto bude složka `model/` před výpočtem většinou prázdná.
+- Podklady pro mapovou kresbu umístíme do souboru `geog/`.
 
 Po spuštění skriptu a úspěšném běhu úlohy najdeme výsledky výpočtu
-hlavně ve složce `loc\` a obrázky ve složce `gmt\`.
+hlavně ve složce `loc/` a obrázky ve složce `gmt/`.
 
 
 
@@ -186,9 +186,10 @@ hlavně ve složce `loc\` a obrázky ve složce `gmt\`.
 Příklady se snaží ukázat typický běh programů NLL v nejjednodušším nastavení.
 Ověříme si tak účinek programu ve výchozím nastavení.
 
+<!--
 Spouštět připravené příklady zkoušejte vždy jen na kopii ve svém domovském
-adresáři, nepoužívejte složku na `\public\` přímo k běhu programů. 
-
+adresáři, nepoužívejte složku na `/public/` přímo k běhu programů. 
+-->
 Příklady byly připraveny a jsou funkční jen v tomto specifickém prostředí:
 1. Operační systém Linux
 2. Domovský adresář uživatelského účtu
@@ -201,28 +202,24 @@ Příklady byly připraveny a jsou funkční jen v tomto specifickém prostřed�
 Spuštění připravených příkladů je prosté, stačí udělat čtyři kroky:
 
 ### První krok: Instalace tutoriálu
-Celý tutoriál okopírujeme do vhodné složky svého domovského adresáře.
-Můžeme zvolit ze dvou možností jak získat soubory tutoriálu:
-1. Stažením z webu.   
-   Ve vhodném pracovním adresáři zadáme příkaz
-   ```bash
-   git clone https://github.com/zacherle/gloc.wiki.git
-   ```   
-   stáhneme celé tyto wiki stránky včetně souborů připravených příkladů.
-   Vytvoří se podadresář `gloc.wiki\`
-2. Překopírováním v lokální síti ze sdílené složky `/public/`.   
-   Ve vhodném pracovním adresáři zadáme příkaz
-   ```bash
-   cp -r /public/SEMENARE_UFZ/gloc.wiki .
-   ```
+
+Stáhneme zabalené soubory z webu do vhodné složky svého domovského adresáře
+a rozbalíme.
+| <!-- -->                     | <!-- -->                   |
+| ---------------------------- | ------------------------   |
+| [tutor.zip](tutor.zip)       | `   unzip tutor.zip`       |
+| nebo                         |                            |
+| [tutor.tar.gz](tutor.tar.gz) | `   tar xvfz tutor.tar.gz` |
+
+
 ### Druhý krok: Výběr příkladu
 Přejdeme do podadresáře
 ```bash
-   cd gloc.wiki/tutor1
+   cd tutor1
 ```
 nebo 
 ```bash
-   cd gloc.wiki/tutor2
+   cd tutor2
 ```
 A prohlédneme si obsah složky před výpočtem. 
 Obsahuje jen čtyři malé textové soubory:
@@ -242,10 +239,10 @@ Skript si nejprve zkotroluje, zda byl spuštěn ze svého adresáře a
 poběží asi dvě až čtyři minuty.
 
 ### Čtvrtý krok: Prohlédneme si, co jsme spáchali
-Ve podadresářích složky `tutor1\` vznikne 68 nových souborů o velikosti asi 130 MB,
-ve složce `tutor2\` méně.
-Výsledky najdeme v podadresáři `loc\`, v souboru `valtice.20161009.000827.grid1.loc.hyp`.
-Obrázky najdeme v podadresáři `gmt\` ve formátu PostScript.
+Ve podadresářích složky `tutor1/` vznikne 68 nových souborů o velikosti asi 130 MB,
+ve složce `tutor2/` méně.
+Výsledky najdeme v podadresáři `loc/`, v souboru `valtice.20161009.000827.grid1.loc.hyp`.
+Obrázky najdeme v podadresáři `gmt/` ve formátu PostScript.
 
 
 <a name="ex1"></a>
@@ -257,7 +254,7 @@ Rychlostní model má stejné parametry jako model edu_grad.mod
 používaný s programem [hypo3d](https://github.com/firbas/hypo3d).
 
 __Popis parametrického souboru a naprogramovaného dávkového souboru tohoto příkladu
-je na zvláštní stránce [Příklad 1](Example1)__
+je na zvláštní stránce [Příklad 1 parametry](Example1)__
 
 
 ![valtice.20161009.000827.grid1.loc.LG](img/t1.valtice.20161009.000827.grid1.loc.LG.png)
@@ -276,10 +273,10 @@ Příklad ukazuje lokaci zemětřesení v již předem připraveném 3D rychlost
 předem spočítaných polích časů šíření seismických vln pro všechny použité seismické stanice.
 Rychlostní model je 3D model podle [Shippkus el al., 2018](#schippkus2018).
 Model vnikl postupem popsaným na webové stránce 
-[Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/gloc/2020/04/28/jvsvahCMsch.html)
+[Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
 
 __Popis parametrického souboru a naprogramovaného dávkového souboru tohoto příkladu
-je na zvláštní stránce [Příklad 2](Example2)__
+je na zvláštní stránce [Příklad 2 parametry](Example2)__
 
 
 ![valtice.20161009.000827.grid1.loc.LG](img/t2.valtice.20161009.000827.grid1.loc.LG.png)
@@ -296,7 +293,7 @@ Je zajímavé, že v obou příkladech program NLLoc přikládá malou váhu nas
 zřejmě z důvedu většího rezidua. Přitom nasazení P fáze na nejblišší stanici je pro lokaci podstatná informace,
 která by neměla být potlačována.
 
-Chování programu lze ovlivnit různým nastavením více parametrů. Dále můžemo zkoušet modifikovat nastavení
+Chování programu lze ovlivnit různým nastavením více parametrů. Dále můžeme zkoušet modifikovat nastavení
 parametrů programů NLL a objevovat jejich význam a účinky.
 
 
