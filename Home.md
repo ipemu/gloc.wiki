@@ -6,7 +6,7 @@ on the [A. Lomax website](http://alomax.free.fr/nlloc).
 Here on the wiki pages are notes on the practical use of the program
 in a specific installation.
 
-[Tutorial](Tutorial.md)
+[Tutorial](Tutorial)
 
 The GLoc repository has its [github pages](https://zacherle.github.io/gloc),
 where you can find comments on working with NonLinLoc:
