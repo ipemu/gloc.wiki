@@ -4,7 +4,7 @@
 
 **[Okopírujte](#první-krok-instalace-tutoriálu) si připravené příklady do své složky.   
 Běžte do podadresáře tutor1 nebo tutor2   
-a spusťte skript `./run_valtice.sh.`**
+a spusťte skript `./run_valtice.sh` .**
 
 **Uvidíte co se stane.**
 
@@ -12,22 +12,22 @@ a spusťte skript `./run_valtice.sh.`**
 
 Na dvou připravených příkladech [Příklad 1](#ex1) a [Příklad 2](#ex2)
 si vyzkoušíme spuštění programů NonLinLoc (dále jen NLL)
-a uděláme si představu o možnostech této sady programů.
+a uděláme si představu o&nbsp;možnostech této sady programů.
 
-Kód programů byl upraven, aby se usnadnilo jejich používání v našich podmínkách.
+Kód programů byl upraven, aby se usnadnilo jejich používání v&nbsp;našich podmínkách.
 Na dalším přizpůsobení programů se pracuje, upravený kód je dostupný
-v repozitáři [GLoc](https://github.com/zacherle/gloc)
+v&nbsp;repozitáři [GLoc](https://github.com/zacherle/gloc)
 
 Další poznámky a komentáře lze najít na webových stránkách,
-které patří k tomuto repozitáři
+které patří k&nbsp;tomuto repozitáři
 [https://zacherle.github.io/gloc](https://zacherle.github.io/gloc).
-Zde lze nalézt související přispěvky:
+Zde lze nalézt související příspěvky:
 * [Vše se točí kolem gridu](https://zacherle.github.io/gloc/2020/04/26/Grid.html)
 * [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
 
 Vlastnosti NLL vyzkoušíme na datech seismického jevu Valtice ze dne 2016-10-09.
-V [prvním příkladu](#ex1) vyzkoušíme lokaci v používaném 1D modelu edu_grad.mod, abychom mohli
-porovnat s výsledky běžného postupu, a potom ve [druhém příkladu](#ex2) lokaci v 3D modelu
+V&nbsp;[prvním příkladu](#ex1) vyzkoušíme lokaci v&nbsp;používaném 1D modelu edu_grad.mod, abychom mohli
+porovnat s&nbsp;výsledky běžného postupu, a potom ve [druhém příkladu](#ex2) lokaci v&nbsp;3D modelu
 podle \[[Shippkus et al., 2018](#schippkus2018)\].
 
 Jaký bude výsledek připravených příkladů vidíme na mapce.
@@ -36,15 +36,15 @@ Jaký bude výsledek připravených příkladů vidíme na mapce.
 <a name="map_valtice"></a>
 
 Mapka 1: Poloha ohniska jevu valtice.20161009 získaná zavedeným postupem
-(program [hypo3d](https://github.com/firbas/hypo3d) v 1D modelu edu_grad.mod)
-a stejného jevu lokalizovaného programem NLL v příkadu
+(program [hypo3d](https://github.com/firbas/hypo3d) v&nbsp;1D modelu edu_grad.mod)
+a stejného jevu lokalizovaného programem NLL v&nbsp;příkladu
 [Příklad 1](#ex1) a [Příklad 2](#ex2)
 
 
 
 ## Instalované programy a modely
 
-Spustitelné programy NLL jsou již nainstalovány v adresáři
+Spustitelné programy NLL jsou již nainstalovány v&nbsp;adresáři
 `/opt/ipe/share/gloc/bin`
 
 Výpis adresáře
@@ -57,11 +57,10 @@ NLLoc
 Time2Angles
 Time2EQ
 Vel2Grid
-
 ```
 
 Pokud budeme programy NLL jen zkoušet, obejdeme se bez nastavení cesty
-k programům v systémovém prostředí. 
+k&nbsp;programům v&nbsp;systémovém prostředí. 
 Skutečnost, že proměnná prostředí `$PATH` neobsahuje cestu k programům NLL
 nemusí prakticky vadit. Patří ke stylu používání těchto programů,
 že je uživatel nevolá přímo, ale spouští najednou celou posloupnost příkazů
@@ -72,7 +71,7 @@ export PATH=/opt/ipe/share/gloc/bin:$PATH
 ``` 
 
 Při běhu programů NLL vzniká více pracovních souborů, které je vhodnější
-umístit v domovském adresáři svého uživatelského účtu a nezasahovat
+umístit v&nbsp;domovském adresáři svého uživatelského účtu a nezasahovat
 do sdílených oblastí souborového systému.
 Dávkový "job" programů NLL tedy spouštíme ve vhodném pracovním adresáři
 na svém uživatelském účtu. Dále je na příkladu doporučeno, jak pracovní
@@ -80,7 +79,7 @@ soubory přehledně uspořádat do podadresářů.
 
 Do sdílené oblasti souborového systému je vhodné umístit data
 sdílených rychlostních modelů a případně předpočítaná pole časů šíření.
-K tomu byl založen adresář `/data/models/NLL`.
+K&nbsp;tomu byl založen adresář `/data/models/NLL`.
 Obsahuje soubory rychlostního modelu
 "jvsvahCMsch" (JV svahy Českého masívu podle \[[Shippkus et al., 2018](#schippkus2018)\]), který
 se používá ve zde uvedeném příkladu.
@@ -108,7 +107,6 @@ celkem 112M
 1,0K jvsvahCMsch.P.SUPC.time.hdr
  13M jvsvahCMsch.P.VRAC.time.buf
 1,0K jvsvahCMsch.P.VRAC.time.hdr
-
 ```
 
 ## Schéma použití NLL
@@ -117,9 +115,9 @@ Jednotlivé programy NLL se spouští postupně prostřednictvím dávkového so
 ve skriptovacím jazyce `bash`.
 Pro tento "job" předem připravíme potřebná vstupní data, parametry programů
 a pracovní adresáře.
-Mezivýsledky výpočtů si programy NLL předávají jako soubory v pracovních adresářích.
-Běh programů je řízen podle parametrů načítaných z parametrického souboru.
-Parametrický soubor je zpravidla jeden společný pro všechny příkazy volané v rámci
+Mezivýsledky výpočtů si programy NLL předávají jako soubory v&nbsp;pracovních adresářích.
+Běh programů je řízen podle parametrů načítaných z&nbsp;parametrického souboru.
+Parametrický soubor je zpravidla jeden společný pro všechny příkazy volané v&nbsp;rámci
 jednoho jobu.
 
 <p align="center">
@@ -132,7 +130,7 @@ Obr. 1: Schéma předávání dat a parametrů mezi programy NLL
 Parametry programů jsou soustředěny do textového souboru, který obsahuje
 názvy parametrů a jejich hodnoty.
 Některé parametry platí pro více programů, ale většina parametrů je určená
-konkrétnímu programu. Příslušnost k určitému programu poznáme podle počátečních
+konkrétnímu programu. Příslušnost k&nbsp;určitému programu poznáme podle počátečních
 písmen.
 
 | program     | parametry  |
@@ -146,14 +144,14 @@ Zapisuje se jeden parametr na řádek, na začátku řádku je název parametru 
 Pro přehlednost lze parametrický soubor rozčlenit do sekcí podle programů
 a přidat komentáře (uvozeno znakem \# na začátku řádku).
 
-Předlouhý seznam všech možných parametrů a jejich nastavení je v původní dokumentaci na webových stránkách
+Předlouhý seznam všech možných parametrů a jejich nastavení je v&nbsp;původní dokumentaci na webových stránkách
 [alomax.free.fr/nlloc](http://alomax.free.fr/nlloc/soft7.00/control.html)
 
 ### Pracovní adresáře
 
-Pro přehled v souborech skriptů, parametrů, vstupních dat, výsledků a různých pracovních souborů
+Pro přehled v&nbsp;souborech skriptů, parametrů, vstupních dat, výsledků a různých pracovních souborů
 se osvědčilo následující uspořádání.
-V domovském adresáři svého účtu založíme kořenový adresář pojmenovaný podle použitého modelu a
+V&nbsp;domovském adresáři svého účtu založíme kořenový adresář pojmenovaný podle použitého modelu a
 případně podle řešené úlohy. Do této složky umístíme dávkový soubor řešené úlohy a parametrický
 soubor. Dále založíme podadresáře nazvané podle schématu:
 
@@ -170,8 +168,8 @@ soubor. Dále založíme podadresáře nazvané podle schématu:
 
 Podadresáře naplníme vstupními daty:
 - Vstupní data odečtených nasazení seismických fází nahrajeme do složky `obs/`. Pro každý seismický
-jev jeden soubor v příslušném seismickém formátu.
-- Rychlostní model se buďto během výpočtu vytvoří podle údajů v parametrickém souboru a nebo
+jev jeden soubor v&nbsp;příslušném seismickém formátu.
+- Rychlostní model se buďto během výpočtu vytvoří podle údajů v&nbsp;parametrickém souboru a nebo
 použijeme odkaz na předpřipravený model ve sdíleném adresáři souborového systému.
 Proto bude složka `model/` před výpočtem většinou prázdná.
 - Podklady pro mapovou kresbu umístíme do souboru `geog/`.
@@ -183,14 +181,14 @@ hlavně ve složce `loc/` a obrázky ve složce `gmt/`.
 
 ## Spuštění příkladu
 
-Příklady se snaží ukázat typický běh programů NLL v nejjednodušším nastavení.
+Příklady se snaží ukázat typický běh programů NLL v&nbsp;nejjednodušším nastavení.
 Ověříme si tak účinek programu ve výchozím nastavení.
 
 <!--
 Spouštět připravené příklady zkoušejte vždy jen na kopii ve svém domovském
-adresáři, nepoužívejte složku na `/public/` přímo k běhu programů. 
+adresáři, nepoužívejte složku na `/public/` přímo k&nbsp;běhu programů. 
 -->
-Příklady byly připraveny a jsou funkční jen v tomto specifickém prostředí:
+Příklady byly připraveny a jsou funkční jen v&nbsp;tomto specifickém prostředí:
 1. Operační systém Linux
 2. Domovský adresář uživatelského účtu
 3. Instalované GMT verze 5
@@ -203,7 +201,7 @@ Spuštění připravených příkladů je prosté, stačí udělat čtyři kroky
 
 ### První krok: Instalace tutoriálu
 
-Stáhneme zabalené soubory z webu do vhodné složky svého domovského adresáře
+Stáhneme zabalené soubory z&nbsp;webu do vhodné složky svého domovského adresáře
 a rozbalíme.
 | <!-- -->                     | <!-- -->                   |
 | ---------------------------- | ------------------------   |
@@ -221,7 +219,7 @@ nebo
 ```bash
    cd tutor2
 ```
-A prohlédneme si obsah složky před výpočtem. 
+A&nbsp;prohlédneme si obsah složky před výpočtem. 
 Obsahuje jen čtyři malé textové soubory:
 ```bash
 run_valtice.sh              dávkový soubor
@@ -229,8 +227,8 @@ valtice.nll                 parametrický soubor
 obs/valtice20161009.obs     nasazení seismických fází ve formátu NLL
 geog/border_YX_km.txt       státní hranice
 ```
-Můžeme si prohlédnout text skriptu run_valtice.sh a porovnat s jeho komentovaným výpisem
-uvedeným ve [popisu příkladu 1](Example1) nebo [posisu příkladu 2](Example2), abychom
+Můžeme si prohlédnout text skriptu run_valtice.sh a porovnat s&nbsp;jeho komentovaným výpisem
+uvedeným v&nbsp;[popisu příkladu 1](Example1) nebo [popisu příkladu 2](Example2), abychom
 věděli, co se bude dít po jeho spuštění.
 
 ### Třetí krok: Spuštění dávkového souboru
@@ -238,14 +236,14 @@ Spustíme skript
 ```bash
    ./run_valtice.sh
 ```
-Skript si nejprve zkotroluje, zda byl spuštěn ze svého adresáře a 
+Skript si nejprve zkontroluje, zda byl spuštěn ze svého adresáře a 
 poběží asi dvě až čtyři minuty.
 
 ### Čtvrtý krok: Prohlédneme si, co jsme spáchali
-Ve podadresářích složky `tutor1/` vznikne 68 nových souborů o velikosti asi 130 MB,
+Ve podadresářích složky `tutor1/` vznikne 68 nových souborů o&nbsp;velikosti asi 130 MB,
 ve složce `tutor2/` jich vznikne méně.
-Výsledky najdeme v podadresáři `loc/`, v souboru `valtice.20161009.000827.grid1.loc.hyp`.
-Obrázky najdeme v podadresáři `gmt/` ve formátu PostScript.
+Výsledky najdeme v&nbsp;podadresáři `loc/`, v&nbsp;souboru `valtice.20161009.000827.grid1.loc.hyp`.
+Obrázky najdeme v&nbsp;podadresáři `gmt/` ve formátu PostScript.
 
 
 <a name="ex1"></a>
@@ -254,7 +252,7 @@ Obrázky najdeme v podadresáři `gmt/` ve formátu PostScript.
 Příklad ukazuje celý postup zpracování od vytvoření vlastního rychlostního modelu, přes
 výpočet polí časů šíření seismických vln po lokaci ohniska a zobrazení výsledků.
 Rychlostní model má stejné parametry jako model edu_grad.mod
-používaný s programem [hypo3d](https://github.com/firbas/hypo3d).
+používaný s&nbsp;programem [hypo3d](https://github.com/firbas/hypo3d).
 
 __Popis parametrického souboru a naprogramovaného dávkového souboru tohoto příkladu
 je na zvláštní stránce [Příklad 1 parametry](Example1)__
@@ -263,16 +261,16 @@ je na zvláštní stránce [Příklad 1 parametry](Example1)__
 ![valtice.20161009.000827.grid1.loc.LG](img/t1.valtice.20161009.000827.grid1.loc.LG.png)
 
 Nemělo by být překvapením, že výsledky lokace jsou prakticky shodné jako výsledky
-programu [hypo3d](https://github.com/firbas/hypo3d) v modelu edu_grad.mod.   
-Porovnání několika metod lokace v různých modelech je uvedeno v [mapce na začátku stránky](#map_valtice).
-Chyba lokace je zde znázorněná pomocí mraku bodů. Můžeme porovnat tento mrak bodů s chybovou elipsou 
+programu [hypo3d](https://github.com/firbas/hypo3d) v&nbsp;modelu edu_grad.mod.   
+Porovnání několika metod lokace v&nbsp;různých modelech je uvedeno v&nbsp;[mapce na začátku stránky](#map_valtice).
+Chyba lokace je zde znázorněná pomocí mraku bodů. Můžeme porovnat tento mrak bodů s&nbsp;chybovou elipsou 
 běžného postupu lokace programem [hypo3d](https://github.com/firbas/hypo3d).
 
 
 <a name="ex2"></a>
-## Příklad 2: Lokace v předem připraveném 3D modelu
+## Příklad 2: Lokace v&nbsp;předem připraveném 3D modelu
 
-Příklad ukazuje lokaci zemětřesení v již předem připraveném 3D rychlostním modelu a
+Příklad ukazuje lokaci zemětřesení v&nbsp;již předem připraveném 3D rychlostním modelu a
 předem spočítaných polích časů šíření seismických vln pro všechny použité seismické stanice.
 Rychlostní model je 3D model podle [Shippkus el al., 2018](#schippkus2018).
 Model vnikl postupem popsaným na webové stránce 
@@ -284,22 +282,22 @@ je na zvláštní stránce [Příklad 2 parametry](Example2)__
 
 ![valtice.20161009.000827.grid1.loc.LG](img/t2.valtice.20161009.000827.grid1.loc.LG.png)
 
-V 3D modelu jvsvahCMsch je ohnisko lokalizováno hloubce 16 km, tedy o něco menší než v předcházejícím příkladu (24 km).
+V&nbsp;3D modelu jvsvahCMsch je ohnisko lokalizováno hloubce 16 km, tedy o&nbsp;něco menší než v&nbsp;předcházejícím příkladu (24 km).
 
 
 Porovnat polohu ohniska stejného jevu valtice.20161009 získanou zavedeným postupem
-programem [hypo3d](https://github.com/firbas/hypo3d) v 1D modelu edu_grad.mod
-a stejného jevu lokalizovaného programem NLL v příkladu [Příklad 1](#ex1) a [Příklad 2](#ex2)
+programem [hypo3d](https://github.com/firbas/hypo3d) v&nbsp;1D modelu edu_grad.mod
+a stejného jevu lokalizovaného programem NLL v&nbsp;příkladu [Příklad 1](#ex1) a [Příklad 2](#ex2)
 můžeme na [mapce na začátku stránky](#map_valtice).
 NonLinLoc uvádí dvojí souřadnice lokalizovaného ohniska. První souřadnice (kolečko na mapce)
 jsou produktem lokačního algoritmu a odpovídají extrému účelové funkce (nejmenší RMS nebo největší
 hustota pravděpodobnosti). Druhé souřadnice (hvězdička na mapce) jsou produktem statistického
 výpočtu a středem chybového elipsoidu.
 
-Je zajímavé, že v obou příkladech program NLLoc přikládá malou váhu nasazení P fáze na nejbližší stanici A001A,
-zřejmě z důvodu většího rezidua. Přitom nasazení P fáze na nejbližší stanici je pro lokaci podstatná informace,
+Je zajímavé, že v&nbsp;obou příkladech program NLLoc přikládá malou váhu nasazení P&nbsp;fáze na nejbližší stanici A001A,
+zřejmě z&nbsp;důvodu většího rezidua. Přitom nasazení P&nbsp;fáze na nejbližší stanici je pro lokaci podstatná informace,
 která by neměla být potlačována.
-Jaké váhy přiřadil program jednotlivým nasazením můžeme zjistit v souboru `loc/valtice.20161009.000827.grid1.loc.hyp`.
+Jaké váhy přiřadil program jednotlivým nasazením můžeme zjistit v&nbsp;souboru `loc/valtice.20161009.000827.grid1.loc.hyp`.
 
 Chování programu lze ovlivnit různým nastavením více parametrů. Dále můžeme zkoušet modifikovat nastavení
 parametrů programů NLL a objevovat jejich význam a účinky.
