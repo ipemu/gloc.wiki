@@ -63,15 +63,15 @@ Grid2GMT valtice.nll loc/valtice.20161009.000827.grid1.loc gmt/ L G
 
 ### Parametrický soubor
 
-Parametrický soubor byl nastaven tak, aby byl co nejjednoduší a obsahoval jen povinné
-parametry, abychom ověřili, jak programy pracují pokud je ponecháme ve výchozím nastavení.
+Parametrický soubor byl nastaven tak, aby byl co nejjednodušší a obsahoval jen povinné
+parametry, abychom ověřili, jak programy pracují, pokud je ponecháme ve výchozím nastavení.
 Pokouším se vysvětlit význam parametrů především tam, kde jsem je změnil oproti
 [originálnímu tutoriálu](http://alomax.free.fr/nlloc/soft7.00/SampleLocation.html)
 
 <a name="tutor1p1"></a>
 **První sekce** nastavuje globální parametry.   
 Parametr `TRANS NONE` znamená, že zadávané hodnoty souřadnic není třeba transformovat,
-jsou přímo v jednotkách [km] a kartézském souřadném systému.
+jsou přímo v jednotkách [km] a v kartézském souřadném systému.
 ```
 CONTROL 1 54321
 TRANS NONE
@@ -146,14 +146,15 @@ GT_PLFD  1.0e-3  0
 </dl></dd>
 <dt> GTSRCE      </dt><dd> souřadnice stanic                       </dd>
 </dl>
- ---   
+
+ ---  
 
 <a name="tutor1p4"></a>
 **Sekce LOC** zadává parametry programu NLLoc pro lokaci ohniska.   
 Řešení lokace se hledá ve dvou fázích, nejprve v celém objemu modelu
 s hrubším krokem 1 km, podruhé jen v okolí předběžného řešení s jemnějším
 krokem 0.25 km (nested grid). Pro urychlení výpočtu se v první fázi
-použije výpočetně jednodušší účelová funkce (RMS) bez uládání hodnot RMS
+použije výpočetně jednodušší účelová funkce (RMS) bez ukádání hodnot RMS
 na disk. 
 
 ```
@@ -172,8 +173,8 @@ LOCQUAL2ERR 0.1 0.5 1.0 2.0 99999.9
 <dt> obs/valtice20161009.obs </dt><dd> umístění pozorovaných dat          </dd>
 <dt> NLLOC_OBS           </dt><dd> soubor seismických fází ve formátu NLL </dd>
 <dt> ./time/jvsvahCMedu  </dt><dd> umístění souborů časových polí         </dd>
-<dt> ./loc/valtice       </dt><dd> výstup výsledků lokace                 </dd>
-<dt> 0                   </dt><dd> čísla "little endian"                  </dd>
+<dt> ./loc/valtice       </dt><dd> složka pro výstup výsledků lokace a prefix</dd>
+<dt> 0                   </dt><dd> čísla v souborech jsou "little endian" </dd>
 </dl></dd>
 <dt>LOCGRID</dt><dd>definuje grid, ve kterém se hledá lokace</dd>
 <dd><dl compact>
@@ -193,7 +194,8 @@ LOCQUAL2ERR 0.1 0.5 1.0 2.0 99999.9
 <dt> 1.70                </dt><dd> poměr vP/vS                            </dd>
 </dl></dd>
 </dl>
- ---   
+
+ ---  
 
 <a name="tutor1p5"></a>
 **Pátá sekce** zadává kresbu státní hranice.

@@ -113,7 +113,7 @@ celkem 112M
 
 ## Schéma použití NLL
 
-Jendotlivé programy NLL se spouští postupně prostřednictvím dávkového souboru
+Jednotlivé programy NLL se spouští postupně prostřednictvím dávkového souboru
 ve skriptovacím jazyce `bash`.
 Pro tento "job" předem připravíme potřebná vstupní data, parametry programů
 a pracovní adresáře.
@@ -146,7 +146,7 @@ Zapisuje se jeden parametr na řádek, na začátku řádku je název parametru 
 Pro přehlednost lze parametrický soubor rozčlenit do sekcí podle programů
 a přidat komentáře (uvozeno znakem \# na začátku řádku).
 
-Předlouhý seznam všech možných parametrů je v původní dokumentaci na webových stránkách
+Předlouhý seznam všech možných parametrů a jejich nastavení je v původní dokumentaci na webových stránkách
 [alomax.free.fr/nlloc](http://alomax.free.fr/nlloc/soft7.00/control.html)
 
 ### Pracovní adresáře
@@ -229,6 +229,9 @@ valtice.nll                 parametrický soubor
 obs/valtice20161009.obs     nasazení seismických fází ve formátu NLL
 geog/border_YX_km.txt       státní hranice
 ```
+Můžeme si prohlédnout text skriptu run_valtice.sh a porovnat s jeho komentovaným výpisem
+uvedeným ve [popisu příkladu 1](Example1) nebo [posisu příkladu 2](Example2), abychom
+věděli, co se bude dít po jeho spuštění.
 
 ### Třetí krok: Spuštění dávkového souboru
 Spustíme skript
@@ -240,7 +243,7 @@ poběží asi dvě až čtyři minuty.
 
 ### Čtvrtý krok: Prohlédneme si, co jsme spáchali
 Ve podadresářích složky `tutor1/` vznikne 68 nových souborů o velikosti asi 130 MB,
-ve složce `tutor2/` méně.
+ve složce `tutor2/` jich vznikne méně.
 Výsledky najdeme v podadresáři `loc/`, v souboru `valtice.20161009.000827.grid1.loc.hyp`.
 Obrázky najdeme v podadresáři `gmt/` ve formátu PostScript.
 
@@ -288,10 +291,15 @@ Porovnat polohu ohniska stejného jevu valtice.20161009 získanou zavedeným pos
 programem [hypo3d](https://github.com/firbas/hypo3d) v 1D modelu edu_grad.mod
 a stejného jevu lokalizovaného programem NLL v příkladu [Příklad 1](#ex1) a [Příklad 2](#ex2)
 můžeme na [mapce na začátku stránky](#map_valtice).
+NonLinLoc uvádí dvojí souřadnice lokalizovaného ohniska. První souřadnice (kolečko na mapce)
+jsou produktem lokačního algoritmu a odpovídají extrému účelové funkce (nejmenší RMS nebo největší
+hustota pravděpodobnosti). Druhé souřadnice (hvězdička na mapce) jsou produktem statistického
+výpočtu a středem chybového elipsoidu.
 
-Je zajímavé, že v obou příkladech program NLLoc přikládá malou váhu nasazení P fáze na nejblišší stanici A001A,
-zřejmě z důvedu většího rezidua. Přitom nasazení P fáze na nejblišší stanici je pro lokaci podstatná informace,
+Je zajímavé, že v obou příkladech program NLLoc přikládá malou váhu nasazení P fáze na nejbližší stanici A001A,
+zřejmě z důvodu většího rezidua. Přitom nasazení P fáze na nejbližší stanici je pro lokaci podstatná informace,
 která by neměla být potlačována.
+Jaké váhy přiřadil program jednotlivým nasazením můžeme zjistit v souboru `loc/valtice.20161009.000827.grid1.loc.hyp`.
 
 Chování programu lze ovlivnit různým nastavením více parametrů. Dále můžeme zkoušet modifikovat nastavení
 parametrů programů NLL a objevovat jejich význam a účinky.

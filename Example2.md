@@ -46,7 +46,7 @@ Souřadnice stanic si program Grid2GMT načte ze souboru
  ---   
 
 **Třetí část** skriptu `run_valtice.sh` spočívá ve volání lokačního programu.
-Rychlostní model i pole časů šíření pro jednotlivé stanice se načítá ze
+Rychlostní model i pole časů šíření pro jednotlivé stanice si program načte ze
 sdílené složky `/data/models/NLL`.
 ```bash
 NLLoc valtice.nll
