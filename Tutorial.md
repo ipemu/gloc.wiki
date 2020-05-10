@@ -6,7 +6,7 @@
 Běžte do podadresáře tutor1 nebo tutor2   
 a spusťte skript `./run_valtice.sh` .**
 
-**Uvidíte co se stane.**
+**Uvidíte, co se stane.**
 
 #### Podrobněji:
 
@@ -16,7 +16,7 @@ a uděláme si představu o&nbsp;možnostech této sady programů.
 
 Kód programů byl upraven, aby se usnadnilo jejich používání v&nbsp;našich podmínkách.
 Na dalším přizpůsobení programů se pracuje, upravený kód je dostupný
-v&nbsp;repozitáři [GLoc](https://github.com/zacherle/gloc)
+v&nbsp;repozitáři [GLoc]
 
 Další poznámky a komentáře lze najít na webových stránkách,
 které patří k&nbsp;tomuto repozitáři
@@ -26,7 +26,7 @@ Zde lze nalézt související příspěvky:
 * [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
 
 Vlastnosti NLL vyzkoušíme na datech seismického jevu Valtice ze dne 2016-10-09.
-V&nbsp;[prvním příkladu](#ex1) vyzkoušíme lokaci v&nbsp;používaném 1D modelu edu_grad.mod, abychom mohli
+V&nbsp;[prvním příkladu](#ex1) vyzkoušíme lokaci v&nbsp;používaném 1D modelu edu\_grad.mod, abychom mohli
 porovnat s&nbsp;výsledky běžného postupu, a potom ve [druhém příkladu](#ex2) lokaci v&nbsp;3D modelu
 podle \[[Shippkus et al., 2018](#schippkus2018)\].
 
@@ -36,7 +36,7 @@ Jaký bude výsledek připravených příkladů vidíme na mapce.
 <a name="map_valtice"></a>
 
 Mapka 1: Poloha ohniska jevu valtice.20161009 získaná zavedeným postupem
-(program [hypo3d](https://github.com/firbas/hypo3d) v&nbsp;1D modelu edu_grad.mod)
+(program [hypo3d] v&nbsp;1D modelu edu\_grad.mod)
 a stejného jevu lokalizovaného programem NLL v&nbsp;příkladu
 [Příklad 1](#ex1) a [Příklad 2](#ex2)
 
@@ -192,7 +192,7 @@ Příklady byly připraveny a jsou funkční jen v&nbsp;tomto specifickém prost
 1. Operační systém Linux
 2. Domovský adresář uživatelského účtu
 3. Instalované GMT verze 5
-4. Spustitelné programy GLoc (upravený NonLinLoc) jsou dostupné
+4. Spustitelné programy [GLoc] (upravený NonLinLoc) jsou dostupné
    ve sdílené složce `/opt/ipe/share/gloc/bin`
 5. [Příklad 2](#ex2) předpokládá, že soubory modelu jsou předpřipravené
    ve sdílené složce `/data/models/NLL`
@@ -203,6 +203,7 @@ Spuštění připravených příkladů je prosté, stačí udělat čtyři kroky
 
 Stáhneme zabalené soubory z&nbsp;webu do vhodné složky svého domovského adresáře
 a rozbalíme.
+
 | <!-- -->                     | <!-- -->                   |
 | ---------------------------- | ------------------------   |
 | [tutor.zip](tutor.zip)       | `   unzip tutor.zip`       |
@@ -227,7 +228,7 @@ valtice.nll                 parametrický soubor
 obs/valtice20161009.obs     nasazení seismických fází ve formátu NLL
 geog/border_YX_km.txt       státní hranice
 ```
-Můžeme si prohlédnout text skriptu run_valtice.sh a porovnat s&nbsp;jeho komentovaným výpisem
+Můžeme si prohlédnout text skriptu run\_valtice.sh a porovnat s&nbsp;jeho komentovaným výpisem
 uvedeným v&nbsp;[popisu příkladu 1](Example1) nebo [popisu příkladu 2](Example2), abychom
 věděli, co se bude dít po jeho spuštění.
 
@@ -251,8 +252,9 @@ Obrázky najdeme v&nbsp;podadresáři `gmt/` ve formátu PostScript.
 
 Příklad ukazuje celý postup zpracování od vytvoření vlastního rychlostního modelu, přes
 výpočet polí časů šíření seismických vln po lokaci ohniska a zobrazení výsledků.
-Rychlostní model má stejné parametry jako model edu_grad.mod
-používaný s&nbsp;programem [hypo3d](https://github.com/firbas/hypo3d).
+Rychlostní model má stejné parametry jako model edu\_grad.mod používaný s&nbsp;programem [hypo3d].
+V parametrickém souboru je nakonfigurovaný výpočet magnituda M\_L podle vztahu 
+[Scherbaum, Stoll 1983](#scherbaum-stoll1983), shodně s programem [hypo3d].
 
 __Popis parametrického souboru a naprogramovaného dávkového souboru tohoto příkladu
 je na zvláštní stránce [Příklad 1 parametry](Example1)__
@@ -261,10 +263,10 @@ je na zvláštní stránce [Příklad 1 parametry](Example1)__
 ![valtice.20161009.000827.grid1.loc.LG](img/t1.valtice.20161009.000827.grid1.loc.LG.png)
 
 Nemělo by být překvapením, že výsledky lokace jsou prakticky shodné jako výsledky
-programu [hypo3d](https://github.com/firbas/hypo3d) v&nbsp;modelu edu_grad.mod.   
+programu [hypo3d] v&nbsp;modelu edu\_grad.mod.   
 Porovnání několika metod lokace v&nbsp;různých modelech je uvedeno v&nbsp;[mapce na začátku stránky](#map_valtice).
 Chyba lokace je zde znázorněná pomocí mraku bodů. Můžeme porovnat tento mrak bodů s&nbsp;chybovou elipsou 
-běžného postupu lokace programem [hypo3d](https://github.com/firbas/hypo3d).
+běžného postupu lokace programem [hypo3d].
 
 
 <a name="ex2"></a>
@@ -275,6 +277,9 @@ předem spočítaných polích časů šíření seismických vln pro všechny p
 Rychlostní model je 3D model podle [Shippkus el al., 2018](#schippkus2018).
 Model vnikl postupem popsaným na webové stránce 
 [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
+Magnitudo M\_L se počítá podle počátečního nastavení programu NLL podle vztahu
+[Hutton, Boore 1987](#hutton-boore1987).
+
 
 __Popis parametrického souboru a naprogramovaného dávkového souboru tohoto příkladu
 je na zvláštní stránce [Příklad 2 parametry](Example2)__
@@ -286,13 +291,21 @@ V&nbsp;3D modelu jvsvahCMsch je ohnisko lokalizováno hloubce 16 km, tedy o&nbsp
 
 
 Porovnat polohu ohniska stejného jevu valtice.20161009 získanou zavedeným postupem
-programem [hypo3d](https://github.com/firbas/hypo3d) v&nbsp;1D modelu edu_grad.mod
+programem [hypo3d] v&nbsp;1D modelu edu\_grad.mod
 a stejného jevu lokalizovaného programem NLL v&nbsp;příkladu [Příklad 1](#ex1) a [Příklad 2](#ex2)
 můžeme na [mapce na začátku stránky](#map_valtice).
-NonLinLoc uvádí dvojí souřadnice lokalizovaného ohniska. První souřadnice (kolečko na mapce)
+NonLinLoc uvádí dvojí souřadnice lokalizovaného ohniska. První souřadnice (hvězdička na mapce)
 jsou produktem lokačního algoritmu a odpovídají extrému účelové funkce (nejmenší RMS nebo největší
-hustota pravděpodobnosti). Druhé souřadnice (hvězdička na mapce) jsou produktem statistického
+hustota pravděpodobnosti). Druhé souřadnice (kolečko na mapce) jsou produktem statistického
 výpočtu a středem chybového elipsoidu.
+
+Pro výpočet magnituda M\_L program NLL používá vztahovou formuli podle [Hutton, Boore 1987](#hutton-boore1987)
+(IASPEI 1995 standard). V parametrickém souboru je možné změnit přednastavané koeficienty a počítat tak M\_L
+i podle jiných vztahů Richterovy koncepce.
+Porovnáme-li vypočítané magnitudo, v prvním příkladu jsem spočítali (M\_L = 0.6) stejnou hodnotu jako program [hypo3d],
+ve druhém příkladu počítaném v počátečním nastavení je hodnota (M\_L = 0.3) menší.
+(V žádném z obou příkladů nejsou splněny předpoklady, jako je odečet amplitudy posunutí na standardním W-A seismografu
+a vztahy byly odvozeny pro jiné regiony.)
 
 Je zajímavé, že v&nbsp;obou příkladech program NLLoc přikládá malou váhu nasazení P&nbsp;fáze na nejbližší stanici A001A,
 zřejmě z&nbsp;důvodu většího rezidua. Přitom nasazení P&nbsp;fáze na nejbližší stanici je pro lokaci podstatná informace,
@@ -305,9 +318,19 @@ parametrů programů NLL a objevovat jejich význam a účinky.
 
 ## Literatura
 
-1. Lomax A.: NonLinLoc home page. [http://alomax.free.fr/nlloc/](http://alomax.free.fr/nlloc/)
+1. <a id="hutton-boore1987"></a>Hutton, L. K., Boore, D. M.: *The M_L scale in Southern California*.
+   BSSA, December 1987, v. 77, p. 2074-2094
 
-2. <a id="schippkus2018"></a>Schippkus, S., Zigone, D., Bokelmann, G., the AlpArray Working Group. _Ambient-noise tomography of the wider Vienna Basin region_. Geophysical Journal International, ggy259, [(https://doi.org/10.1093/gji/ggy259)](https://doi.org/10.1093/gji/ggy259), 2018
+2. Lomax A.: NonLinLoc home page. [http://alomax.free.fr/nlloc/](http://alomax.free.fr/nlloc/)
+
+3. <a id="scherbaum-stoll1983"></a> Scherbaum, F., Stoll, D.: *Source parameters and scaling laws
+   of the 1978 Swabian Jura (Southwest Germany) aftershocks*. BSSA, 1983, v. 73, 1321-1343
+
+4. <a id="schippkus2018"></a>Schippkus, S., Zigone, D., Bokelmann, G., the AlpArray Working Group:
+   *Ambient-noise tomography of the wider Vienna Basin region*.
+   Geophysical Journal International, ggy259,
+   [(https://doi.org/10.1093/gji/ggy259)](https://doi.org/10.1093/gji/ggy259), 2018
 
 
-
+[hypo3d]: https://github.com/firbas/hypo3d 
+[GLoc]: https://github.com/zacherle/gloc 

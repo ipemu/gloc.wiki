@@ -4,7 +4,9 @@
 Příklad ukazuje celý postup zpracování od vytvoření vlastního rychlostního modelu, přes
 výpočet polí časů šíření seismických vln po lokaci ohniska a zobrazení výsledků.
 Rychlostní model má stejné parametry jako model edu_grad.mod používaný
-s programem [hypo3d](https://github.com/firbas/hypo3d).
+s programem [hypo3d].
+V parametrickém souboru je nakonfigurovaný výpočet magnituda M\_L podle vztahu 
+[Scherbaum, Stoll 1983](Tutorial#scherbaum-stoll1983), shodně s programem [hypo3d].
 
 
 ### Dávkový soubor
@@ -157,6 +159,11 @@ krokem 0.25 km (nested grid). Pro urychlení výpočtu se v první fázi
 použije výpočetně jednodušší účelová funkce (RMS) bez ukádání hodnot RMS
 na disk. 
 
+S parametrem LOCMAG jsou uvedeny koeficienty, které přenastavují výpočet magnituda M\_L
+z výchozícho vztahu [Hutton, Boore 1987](Tutorial#hutton-boore1987)
+na vztah [Scherbaum, Stoll 1983](Tutorial#scherbaum-stoll1983), takže výsledek
+odpovídá programu [hypo3d].
+
 ```
 LOCFILES obs/valtice20161009.obs NLLOC_OBS ./time/jvsvahCMedu ./loc/valtice 0
 LOCGRID 100 100 39 -650.00 -1230.00 -0.50 1.0 1.0 1.0 MISFIT NO_SAVE
@@ -165,6 +172,7 @@ LOCSEARCH GRID 5000
 LOCMETH EDT_OT_WT 999.0 4 -1 -1 1.70 6 -1.0 1
 LOCGAU 0.1 0.0
 LOCQUAL2ERR 0.1 0.5 1.0 2.0 99999.9
+LOCMAG ML_HB 1000.0 1.40 0.0 1.0 3.74614
 ```
 
 <dl compact>
@@ -193,6 +201,17 @@ LOCQUAL2ERR 0.1 0.5 1.0 2.0 99999.9
 <dt> EDT_OT_WT           </dt><dd> metoda výpočtu účelové funkce          </dd>
 <dt> 1.70                </dt><dd> poměr vP/vS                            </dd>
 </dl></dd>
+<dt>LOCMAG</dt><dd>výpočet magnituda</dd>
+<dd><dl compact>
+<dt> ML_HB               </dt><dd> M_L = log(f A)+n log(r/R0) + K(r-R0) + M0  </dd>
+<dt> r                   </dt><dd> hypocentrální vzdálenost               </dd>
+<dt> A                   </dt><dd> amplituda posunutí v [m]               </dd>
+<dt> 1000.0              </dt><dd> f -  úprava jednotek z [m] na [mm]     </dd>
+<dt> 1.4                 </dt><dd> n -  geometrický útlum                 </dd>
+<dt> 0.0                 </dt><dd> K -  útlumový koeficient               </dd>
+<dt> 1.0                 </dt><dd> R0 - referenční vzdálenost             </dd>
+<dt> 3.74614             </dt><dd> M0 - referenční magnitudo              </dd>
+</dl></dd>
 </dl>
 
  ---  
@@ -212,3 +231,4 @@ a obrázky ve složce `tutor1/gmt/`
 
 ![valtice.20161009.000827.grid1.loc.LG](img/t1.valtice.20161009.000827.grid1.loc.LG.png)
 
+[hypo3d]: https://github.com/firbas/hypo3d 

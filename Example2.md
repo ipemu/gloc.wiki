@@ -3,9 +3,11 @@
 
 Příklad ukazuje lokaci zemětřesení v již předem připraveném 3D rychlostním modelu a
 předem spočítaných polích časů šíření seismických vln pro všechny použité seismické stanice.
-Rychlostní model je 3D model podle [Shippkus el al., 2018](#schippkus2018).
+Rychlostní model je 3D model podle [Shippkus el al., 2018](Tutorial#schippkus2018).
 Model vnikl postupem popsaným na webové stránce 
 [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
+Magnitudo M\_L se počítá podle počátečního nastavení programu NLL podle vztahu
+[Hutton, Boore 1987](Tutorial#hutton-boore1987).
 
 
 ### Dávkový soubor
@@ -94,8 +96,15 @@ LOCSEARCH GRID 5000
 LOCMETH EDT_OT_WT 999.0 4 -1 -1 1.70 6 -1.0 1
 LOCGAU 0.1 0.0
 LOCQUAL2ERR 0.1 0.5 1.0 2.0 99999.9
+LOCMAG ML_HB 2000000.0 1.11 0.00189
 ```
-Až na umístění tabulek časů šíření ve sdílené složce `/data/models/NLL`
+Magnitudo M\_L se počítá podle počátečního nastavení programu NLL,
+koeficienty zadané s parametrem LOCMAG odpovídají vztahu
+[Hutton, Boore 1987](Tutorial#hutton-boore1987).
+Data ve složce `obs/` uvádí hodnoty max. amplitud posunutí na nasazených seismických fázích 
+v jednotkách [m]. Vztah ML_HB je odvozený pro jednotky [um] a odečet amplitud špička-špička.
+K převodu jednotek slouží koeficient `2000000.0` za parametrem LOCMAG. 
+Jinak až na umístění tabulek časů šíření ve sdílené složce `/data/models/NLL`
 jsou parametry shodné s příkladem  [Příklad 1](Example1#tutor1p4).
 
  ---  
