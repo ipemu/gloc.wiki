@@ -11,7 +11,7 @@ a spusťte skript `./run_valtice.sh` .**
 #### Podrobněji:
 
 Na dvou připravených příkladech [Příklad 1](#ex1) a [Příklad 2](#ex2)
-si vyzkoušíme spuštění programů NonLinLoc (dále jen NLL)
+si vyzkoušíme spuštění programů [NonLinLoc] &nbsp;(dále jen [NLL])
 a uděláme si představu o&nbsp;možnostech této sady programů.
 
 Kód programů byl upraven, aby se usnadnilo jejich používání v&nbsp;našich podmínkách.
@@ -25,7 +25,7 @@ Zde lze nalézt související příspěvky:
 * [Vše se točí kolem gridu](https://zacherle.github.io/gloc/2020/04/26/Grid.html)
 * [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
 
-Vlastnosti NLL vyzkoušíme na datech seismického jevu Valtice ze dne 2016-10-09.
+Vlastnosti [NLL] vyzkoušíme na datech seismického jevu Valtice ze dne 2016-10-09.
 V&nbsp;[prvním příkladu](#ex1) vyzkoušíme lokaci v&nbsp;používaném 1D modelu edu\_grad.mod, abychom mohli
 porovnat s&nbsp;výsledky běžného postupu, a potom ve [druhém příkladu](#ex2) lokaci v&nbsp;3D modelu
 podle \[[Shippkus et al., 2018](#schippkus2018)\].
@@ -37,14 +37,14 @@ Jaký bude výsledek připravených příkladů vidíme na mapce.
 
 Mapka 1: Poloha ohniska jevu valtice.20161009 získaná zavedeným postupem
 (program [hypo3d] v&nbsp;1D modelu edu\_grad.mod)
-a stejného jevu lokalizovaného programem NLL v&nbsp;příkladu
+a stejného jevu lokalizovaného programem [NLL] v&nbsp;příkladu
 [Příklad 1](#ex1) a [Příklad 2](#ex2)
 
 
 
 ## Instalované programy a modely
 
-Spustitelné programy NLL jsou již nainstalovány v&nbsp;adresáři
+Spustitelné programy [NLL] jsou již nainstalovány v&nbsp;adresáři
 `/opt/ipe/share/gloc/bin`
 
 Výpis adresáře
@@ -59,21 +59,21 @@ Time2EQ
 Vel2Grid
 ```
 
-Pokud budeme programy NLL jen zkoušet, obejdeme se bez nastavení cesty
+Pokud budeme programy [NLL] jen zkoušet, obejdeme se bez nastavení cesty
 k&nbsp;programům v&nbsp;systémovém prostředí. 
-Skutečnost, že proměnná prostředí `$PATH` neobsahuje cestu k programům NLL
+Skutečnost, že proměnná prostředí `$PATH` neobsahuje cestu k programům [NLL]
 nemusí prakticky vadit. Patří ke stylu používání těchto programů,
 že je uživatel nevolá přímo, ale spouští najednou celou posloupnost příkazů
-zapsaných v dávkovém souboru. Cestu k programům NLL nastavíme mezi prvními 
+zapsaných v dávkovém souboru. Cestu k programům [NLL] nastavíme mezi prvními 
 příkazy dávkového souboru:
 ```bash
 export PATH=/opt/ipe/share/gloc/bin:$PATH
 ``` 
 
-Při běhu programů NLL vzniká více pracovních souborů, které je vhodnější
+Při běhu programů [NLL] vzniká více pracovních souborů, které je vhodnější
 umístit v&nbsp;domovském adresáři svého uživatelského účtu a nezasahovat
 do sdílených oblastí souborového systému.
-Dávkový "job" programů NLL tedy spouštíme ve vhodném pracovním adresáři
+Dávkový "job" programů [NLL] tedy spouštíme ve vhodném pracovním adresáři
 na svém uživatelském účtu. Dále je na příkladu doporučeno, jak pracovní
 soubory přehledně uspořádat do podadresářů.
 
@@ -111,11 +111,11 @@ celkem 112M
 
 ## Schéma použití NLL
 
-Jednotlivé programy NLL se spouští postupně prostřednictvím dávkového souboru
+Jednotlivé programy [NLL] se spouští postupně prostřednictvím dávkového souboru
 ve skriptovacím jazyce `bash`.
 Pro tento "job" předem připravíme potřebná vstupní data, parametry programů
 a pracovní adresáře.
-Mezivýsledky výpočtů si programy NLL předávají jako soubory v&nbsp;pracovních adresářích.
+Mezivýsledky výpočtů si programy [NLL] předávají jako soubory v&nbsp;pracovních adresářích.
 Běh programů je řízen podle parametrů načítaných z&nbsp;parametrického souboru.
 Parametrický soubor je zpravidla jeden společný pro všechny příkazy volané v&nbsp;rámci
 jednoho jobu.
@@ -181,7 +181,7 @@ hlavně ve složce `loc/` a obrázky ve složce `gmt/`.
 
 ## Spuštění příkladu
 
-Příklady se snaží ukázat typický běh programů NLL v&nbsp;nejjednodušším nastavení.
+Příklady se snaží ukázat typický běh programů [NLL] v&nbsp;nejjednodušším nastavení.
 Ověříme si tak účinek programu ve výchozím nastavení.
 
 <!--
@@ -192,7 +192,7 @@ Příklady byly připraveny a jsou funkční jen v&nbsp;tomto specifickém prost
 1. Operační systém Linux
 2. Domovský adresář uživatelského účtu
 3. Instalované GMT verze 5
-4. Spustitelné programy [GLoc] (upravený NonLinLoc) jsou dostupné
+4. Spustitelné programy [GLoc] &nbsp;(upravený [NonLinLoc]) jsou dostupné
    ve sdílené složce `/opt/ipe/share/gloc/bin`
 5. [Příklad 2](#ex2) předpokládá, že soubory modelu jsou předpřipravené
    ve sdílené složce `/data/models/NLL`
@@ -277,7 +277,7 @@ předem spočítaných polích časů šíření seismických vln pro všechny p
 Rychlostní model je 3D model podle [Shippkus el al., 2018](#schippkus2018).
 Model vnikl postupem popsaným na webové stránce 
 [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
-Magnitudo M\_L se počítá podle počátečního nastavení programu NLL podle vztahu
+Magnitudo M\_L se počítá podle počátečního nastavení programu [NLL] podle vztahu
 [Hutton, Boore 1987](#hutton-boore1987).
 
 
@@ -292,14 +292,14 @@ V&nbsp;3D modelu jvsvahCMsch je ohnisko lokalizováno hloubce 16 km, tedy o&nbsp
 
 Porovnat polohu ohniska stejného jevu valtice.20161009 získanou zavedeným postupem
 programem [hypo3d] v&nbsp;1D modelu edu\_grad.mod
-a stejného jevu lokalizovaného programem NLL v&nbsp;příkladu [Příklad 1](#ex1) a [Příklad 2](#ex2)
+a stejného jevu lokalizovaného programem [NLL] v&nbsp;příkladu [Příklad 1](#ex1) a [Příklad 2](#ex2)
 můžeme na [mapce na začátku stránky](#map_valtice).
-NonLinLoc uvádí dvojí souřadnice lokalizovaného ohniska. První souřadnice (hvězdička na mapce)
+[NonLinLoc] uvádí dvojí souřadnice lokalizovaného ohniska. První souřadnice (hvězdička na mapce)
 jsou produktem lokačního algoritmu a odpovídají extrému účelové funkce (nejmenší RMS nebo největší
 hustota pravděpodobnosti). Druhé souřadnice (kolečko na mapce) jsou produktem statistického
 výpočtu a středem chybového elipsoidu.
 
-Pro výpočet magnituda M\_L program NLL používá vztahovou formuli podle [Hutton, Boore 1987](#hutton-boore1987)
+Pro výpočet magnituda M\_L program [NLL] používá vztahovou formuli podle [Hutton, Boore 1987](#hutton-boore1987)
 (IASPEI 1995 standard). V parametrickém souboru je možné změnit přednastavané koeficienty a počítat tak M\_L
 i podle jiných vztahů Richterovy koncepce.
 Porovnáme-li vypočítané magnitudo, v prvním příkladu jsem spočítali (M\_L = 0.6) stejnou hodnotu jako program [hypo3d],
@@ -313,7 +313,7 @@ která by neměla být potlačována.
 Jaké váhy přiřadil program jednotlivým nasazením můžeme zjistit v&nbsp;souboru `loc/valtice.20161009.000827.grid1.loc.hyp`.
 
 Chování programu lze ovlivnit různým nastavením více parametrů. Dále můžeme zkoušet modifikovat nastavení
-parametrů programů NLL a objevovat jejich význam a účinky.
+parametrů programů [NLL] a objevovat jejich význam a účinky.
 
 
 ## Literatura
@@ -334,3 +334,5 @@ parametrů programů NLL a objevovat jejich význam a účinky.
 
 [hypo3d]: https://github.com/firbas/hypo3d 
 [GLoc]: https://github.com/zacherle/gloc 
+[NLL]: http://alomax.free.fr/nlloc
+[NonLinLoc]: http://alomax.free.fr/nlloc
