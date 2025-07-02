@@ -20,10 +20,10 @@ v&nbsp;repozitáři [GLoc]
 
 Další poznámky a komentáře lze najít na webových stránkách,
 které patří k&nbsp;tomuto repozitáři
-[https://zacherle.github.io/gloc](https://zacherle.github.io/gloc).
+[https://ipemu.github.io/gloc](https://ipemu.github.io/gloc).
 Zde lze nalézt související příspěvky:
-* [Vše se točí kolem gridu](https://zacherle.github.io/gloc/2020/04/26/Grid.html)
-* [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
+* [Vše se točí kolem gridu](https://ipemu.github.io/gloc/2020/04/26/Grid.html)
+* [Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://ipemu.github.io/gloc/2020/04/28/jvsvahCMsch.html)
 
 Vlastnosti [NLL] vyzkoušíme na datech seismického jevu Valtice ze dne 2016-10-09.
 V&nbsp;[prvním příkladu](#ex1) vyzkoušíme lokaci v&nbsp;používaném 1D modelu edu\_grad.mod, abychom mohli
@@ -276,7 +276,7 @@ Příklad ukazuje lokaci zemětřesení v&nbsp;již předem připraveném 3D ryc
 předem spočítaných polích časů šíření seismických vln pro všechny použité seismické stanice.
 Rychlostní model je 3D model podle [Shippkus el al., 2018](#schippkus2018).
 Model vnikl postupem popsaným na webové stránce 
-[Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
+[Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://ipemu.github.io/gloc/2020/04/28/jvsvahCMsch.html)
 Magnitudo M\_L se počítá podle počátečního nastavení programu [NLL] podle vztahu
 [Hutton, Boore 1987](#hutton-boore1987).
 
@@ -333,6 +333,6 @@ parametrů programů [NLL] a objevovat jejich význam a účinky.
 
 
 [hypo3d]: https://github.com/firbas/hypo3d 
-[GLoc]: https://github.com/zacherle/gloc 
+[GLoc]: https://github.com/ipemu/gloc 
 [NLL]: http://alomax.free.fr/nlloc
 [NonLinLoc]: http://alomax.free.fr/nlloc

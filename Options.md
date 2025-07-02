@@ -14,6 +14,11 @@
 |            |            |`SAVE_ALBERTO_3D_4`|                          | 
 |            |            |`SAVE_FMAMP`       |                          | 
 |            |            |`SAVE_SNAP_SUM`    |                          | 
+| TRANS      |            | GLOBAL            | mode GLOBAL              |
+| TRANS      |            | SIMPLE            | map projection           |
+|            |            | SDC               |                          |
+|            |            | LAMBERT           |                          |
+|            |            | TRANS_MERC        |                          |
 
 
 <a name="foot1">1</a>: Removed input formats of phase file

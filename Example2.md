@@ -5,7 +5,7 @@ Příklad ukazuje lokaci zemětřesení v již předem připraveném 3D rychlost
 předem spočítaných polích časů šíření seismických vln pro všechny použité seismické stanice.
 Rychlostní model je 3D model podle [Shippkus el al., 2018](Tutorial#schippkus2018).
 Model vnikl postupem popsaným na webové stránce 
-[Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://zacherle.github.io/gloc/2020/04/28/jvsvahCMsch.html)
+[Rychlostní model JV svah ČM metodou tomografie povrchových vln](https://ipemu.github.io/gloc/2020/04/28/jvsvahCMsch.html)
 Magnitudo M\_L se počítá podle počátečního nastavení programu NLL podle vztahu
 [Hutton, Boore 1987](Tutorial#hutton-boore1987).
 
